@@ -7,14 +7,20 @@ import {
   Easing,
 } from "remotion";
 import { GradientBackground } from "./GradientBackground";
-import { ParticleLogoReveal } from "./ParticleLogoReveal";
+import { StrokeLogoReveal } from "./StrokeLogoReveal";
+import { loadFont } from "@remotion/google-fonts/Inter";
+
+const { fontFamily } = loadFont("normal", {
+  weights: ["300"],
+  subsets: ["latin"],
+});
 
 export const Beat1Open: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Glow builds after particles assemble (~1s onward)
-  const glowIntensity = interpolate(frame, [1 * fps, 2.5 * fps], [0, 1], {
+  // Glow builds as strokes draw (~0.8s onward)
+  const glowIntensity = interpolate(frame, [0.8 * fps, 2.5 * fps], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.quad),
@@ -30,6 +36,13 @@ export const Beat1Open: React.FC = () => {
   const lineOpacity = interpolate(frame, [1.5 * fps, 2.5 * fps], [0, 0.6], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
+  });
+
+  // URL fades in after logo draws
+  const urlOpacity = interpolate(frame, [2 * fps, 2.8 * fps], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.inOut(Easing.quad),
   });
 
   return (
@@ -50,9 +63,9 @@ export const Beat1Open: React.FC = () => {
             gap: 24,
           }}
         >
-          <ParticleLogoReveal
-            assembleStart={8}
-            assembleDuration={30}
+          <StrokeLogoReveal
+            drawStart={8}
+            drawDuration={50}
             glowIntensity={glowIntensity}
           />
           {/* Gold accent line */}
@@ -64,6 +77,20 @@ export const Beat1Open: React.FC = () => {
               opacity: lineOpacity,
             }}
           />
+          {/* URL */}
+          <div
+            style={{
+              fontFamily,
+              fontSize: 36,
+              fontWeight: 300,
+              color: "rgba(255, 255, 255, 0.6)",
+              letterSpacing: "0.2em",
+              opacity: urlOpacity,
+              marginTop: 16,
+            }}
+          >
+            flagshiprtl.com
+          </div>
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

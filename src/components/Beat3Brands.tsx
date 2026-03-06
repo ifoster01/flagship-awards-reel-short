@@ -68,9 +68,45 @@ export const Beat3Brands: React.FC = () => {
     easing: Easing.out(Easing.quad),
   });
 
+  // URL fades in with brands grid, fades out with it
+  const urlOpacity =
+    interpolate(frame, [1.5 * fps, 2.2 * fps], [0, 1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.inOut(Easing.quad),
+    }) *
+    interpolate(frame, [4.5 * fps, 5.5 * fps], [1, 0], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+
   return (
     <AbsoluteFill>
       <GradientBackground accentColor="108, 196, 223" accentOpacity={0.12} />
+
+      {/* URL watermark */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 60,
+          width: "100%",
+          display: "flex",
+          justifyContent: "center",
+          opacity: urlOpacity,
+        }}
+      >
+        <div
+          style={{
+            fontFamily,
+            fontSize: 36,
+            fontWeight: 300,
+            color: "rgba(255, 255, 255, 0.6)",
+            letterSpacing: "0.2em",
+          }}
+        >
+          flagshiprtl.com
+        </div>
+      </div>
 
       {/* Brand logos grid */}
       <AbsoluteFill

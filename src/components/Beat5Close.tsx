@@ -7,7 +7,7 @@ import {
   Easing,
 } from "remotion";
 import { GradientBackground } from "./GradientBackground";
-import { ParticleLogoReveal } from "./ParticleLogoReveal";
+import { StrokeLogoReveal } from "./StrokeLogoReveal";
 import { loadFont } from "@remotion/google-fonts/Inter";
 
 const { fontFamily } = loadFont("normal", {
@@ -19,14 +19,7 @@ export const Beat5Close: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Logo fade in (0-0.8s)
-  const logoOpacity = interpolate(frame, [0, 0.8 * fps], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.quad),
-  });
-
-  // Breathing scale, dampened before explosion
+  // Breathing scale, dampened before erase
   const breathe = Math.sin((frame / fps) * 1.2) * 0.008;
   const breatheDampen = interpolate(frame, [3.2 * fps, 4 * fps], [1, 0], {
     extrapolateLeft: "clamp",
@@ -34,7 +27,7 @@ export const Beat5Close: React.FC = () => {
   });
   const logoScale = 1 + breathe * breatheDampen;
 
-  // Glow: builds then fades before explosion
+  // Glow: builds then fades before erase
   const glowIntensity =
     interpolate(frame, [0.3 * fps, 1.2 * fps], [0, 0.8], {
       extrapolateLeft: "clamp",
@@ -61,7 +54,7 @@ export const Beat5Close: React.FC = () => {
       extrapolateRight: "clamp",
     });
 
-  // URL: fades in quickly, stays visible, fades out before explosion
+  // URL: fades in quickly, stays visible, fades out before erase
   const urlOpacity =
     interpolate(frame, [0.5 * fps, 1 * fps], [0, 1], {
       extrapolateLeft: "clamp",
@@ -92,15 +85,12 @@ export const Beat5Close: React.FC = () => {
             gap: 24,
           }}
         >
-          <div
-            style={{
-              opacity: logoOpacity,
-              transform: `scale(${logoScale})`,
-            }}
-          >
-            <ParticleLogoReveal
-              explodeStart={Math.round(4.2 * fps)}
-              explodeDuration={55}
+          <div style={{ transform: `scale(${logoScale})` }}>
+            <StrokeLogoReveal
+              drawStart={0}
+              drawDuration={40}
+              eraseStart={Math.round(4.2 * fps)}
+              eraseDuration={45}
               glowIntensity={glowIntensity}
             />
           </div>
@@ -117,7 +107,7 @@ export const Beat5Close: React.FC = () => {
           <div
             style={{
               fontFamily,
-              fontSize: 24,
+              fontSize: 36,
               fontWeight: 300,
               color: "rgba(255, 255, 255, 0.6)",
               letterSpacing: "0.2em",
