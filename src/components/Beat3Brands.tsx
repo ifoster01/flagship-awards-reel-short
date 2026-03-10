@@ -35,19 +35,20 @@ export const Beat3Brands: React.FC = () => {
   const { fps } = useVideoConfig();
 
   // Timing:
-  // 0-0.5s: gradient settling
-  // 0.5-4s: brands stagger in (0.5s apart)
-  // 4-4.5s: all brands visible, hold
-  // 4.5-5.5s: brands grid fades out
-  // 5-6s: stat text fades in
-  // 6-9.7s: stat holds
+  // 0-0.8s: gradient settling
+  // 0.8s onward: brands stagger in (0.6s apart, each fades over 0.8s)
+  // ~10.5s: all brands visible, hold ~2s
+  // 10.5-11.5s: brands grid fades out
+  // 11-12.5s: stat text fades in
+  // 12.5-16s: stat holds
 
-  const staggerDelay = 0.3 * fps; // 9 frames between each brand
+  const staggerDelay = 0.6 * fps; // 18 frames between each brand
+  const brandFadeDuration = 0.8 * fps; // each logo fades in over 0.8s
 
   // Brands grid fade out
   const brandsGridOpacity = interpolate(
     frame,
-    [4.5 * fps, 5.5 * fps],
+    [10.5 * fps, 11.5 * fps],
     [1, 0],
     {
       extrapolateLeft: "clamp",
@@ -56,13 +57,13 @@ export const Beat3Brands: React.FC = () => {
   );
 
   // Stats fade in
-  const statsOpacity = interpolate(frame, [5 * fps, 6 * fps], [0, 1], {
+  const statsOpacity = interpolate(frame, [11 * fps, 12.5 * fps], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.quad),
   });
 
-  const statsY = interpolate(frame, [5 * fps, 6 * fps], [20, 0], {
+  const statsY = interpolate(frame, [11 * fps, 12.5 * fps], [20, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.quad),
@@ -70,12 +71,12 @@ export const Beat3Brands: React.FC = () => {
 
   // URL fades in with brands grid, fades out with it
   const urlOpacity =
-    interpolate(frame, [1.5 * fps, 2.2 * fps], [0, 1], {
+    interpolate(frame, [2 * fps, 3 * fps], [0, 1], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: Easing.inOut(Easing.quad),
     }) *
-    interpolate(frame, [4.5 * fps, 5.5 * fps], [1, 0], {
+    interpolate(frame, [10.5 * fps, 11.5 * fps], [1, 0], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     });
@@ -150,7 +151,7 @@ export const Beat3Brands: React.FC = () => {
             // Subtle glow that builds after card appears
             const glowOpacity = interpolate(
               frame,
-              [brandStart + 0.5 * fps, brandStart + fps],
+              [brandStart + brandFadeDuration, brandStart + brandFadeDuration + 0.5 * fps],
               [0, 1],
               {
                 extrapolateLeft: "clamp",
@@ -193,10 +194,10 @@ export const Beat3Brands: React.FC = () => {
           })}
           {(() => {
             const i = BRANDS.length;
-            const brandStart = 0.5 * fps + i * staggerDelay;
+            const brandStart = 0.8 * fps + i * staggerDelay;
             const brandOpacity = interpolate(
               frame,
-              [brandStart, brandStart + 0.5 * fps],
+              [brandStart, brandStart + brandFadeDuration],
               [0, 1],
               {
                 extrapolateLeft: "clamp",
@@ -206,7 +207,7 @@ export const Beat3Brands: React.FC = () => {
             );
             const brandY = interpolate(
               frame,
-              [brandStart, brandStart + 0.5 * fps],
+              [brandStart, brandStart + brandFadeDuration],
               [12, 0],
               {
                 extrapolateLeft: "clamp",
@@ -242,7 +243,7 @@ export const Beat3Brands: React.FC = () => {
                       letterSpacing: "0.02em",
                     }}
                   >
-                    ...and others
+                    ...and many more
                   </span>
                 </div>
               </div>
@@ -271,22 +272,11 @@ export const Beat3Brands: React.FC = () => {
             style={{
               fontSize: 72,
               fontWeight: 300,
-              color: "#ffffff",
-              letterSpacing: "0.02em",
-            }}
-          >
-            35+ brands.
-          </div>
-          <div
-            style={{
-              fontSize: 72,
-              fontWeight: 300,
               color: "#00d084",
               letterSpacing: "0.02em",
-              marginTop: 8,
             }}
           >
-            $1B+ in inventory decisions.
+            Supporting $1B+ in inventory decisions.
           </div>
         </div>
       </AbsoluteFill>

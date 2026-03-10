@@ -19,27 +19,27 @@ export const Beat1Open: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Glow builds as strokes draw (~0.8s onward)
-  const glowIntensity = interpolate(frame, [0.8 * fps, 2.5 * fps], [0, 1], {
+  // Glow builds as strokes draw (~1.2s onward, gentle)
+  const glowIntensity = interpolate(frame, [1.2 * fps, 3.5 * fps], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.quad),
   });
 
-  // Gold line draws from center outward (1.5s - 3.5s)
-  const lineWidth = interpolate(frame, [1.5 * fps, 3.5 * fps], [0, 200], {
+  // Gold line draws from center outward (2.5s - 4.5s)
+  const lineWidth = interpolate(frame, [2.5 * fps, 4.5 * fps], [0, 200], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.quad),
   });
 
-  const lineOpacity = interpolate(frame, [1.5 * fps, 2.5 * fps], [0, 0.6], {
+  const lineOpacity = interpolate(frame, [2.5 * fps, 3.5 * fps], [0, 0.6], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   // URL fades in after logo draws
-  const urlOpacity = interpolate(frame, [2 * fps, 2.8 * fps], [0, 1], {
+  const urlOpacity = interpolate(frame, [3.5 * fps, 4.5 * fps], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.quad),
@@ -65,7 +65,7 @@ export const Beat1Open: React.FC = () => {
         >
           <StrokeLogoReveal
             drawStart={8}
-            drawDuration={50}
+            drawDuration={85}
             glowIntensity={glowIntensity}
           />
           {/* Gold accent line */}

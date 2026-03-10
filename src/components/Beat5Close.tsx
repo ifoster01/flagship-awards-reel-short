@@ -20,8 +20,8 @@ export const Beat5Close: React.FC = () => {
   const { fps } = useVideoConfig();
 
   // Breathing scale, dampened before erase
-  const breathe = Math.sin((frame / fps) * 1.2) * 0.008;
-  const breatheDampen = interpolate(frame, [3.2 * fps, 4 * fps], [1, 0], {
+  const breathe = Math.sin((frame / fps) * 1.0) * 0.008;
+  const breatheDampen = interpolate(frame, [4.5 * fps, 5.5 * fps], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -29,39 +29,39 @@ export const Beat5Close: React.FC = () => {
 
   // Glow: builds then fades before erase
   const glowIntensity =
-    interpolate(frame, [0.3 * fps, 1.2 * fps], [0, 0.8], {
+    interpolate(frame, [0.3 * fps, 1.5 * fps], [0, 0.8], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     }) *
-    interpolate(frame, [3.2 * fps, 4 * fps], [1, 0], {
+    interpolate(frame, [4.5 * fps, 5.5 * fps], [1, 0], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     });
 
   // Line: draws in then fades out
-  const lineWidth = interpolate(frame, [0.6 * fps, 1.5 * fps], [0, 160], {
+  const lineWidth = interpolate(frame, [0.6 * fps, 1.8 * fps], [0, 160], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.quad),
   });
   const lineOpacity =
-    interpolate(frame, [0.6 * fps, 1 * fps], [0, 0.5], {
+    interpolate(frame, [0.6 * fps, 1.2 * fps], [0, 0.5], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     }) *
-    interpolate(frame, [2.8 * fps, 3.8 * fps], [1, 0], {
+    interpolate(frame, [4 * fps, 5 * fps], [1, 0], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     });
 
   // URL: fades in quickly, stays visible, fades out before erase
   const urlOpacity =
-    interpolate(frame, [0.5 * fps, 1 * fps], [0, 1], {
+    interpolate(frame, [0.5 * fps, 1.2 * fps], [0, 1], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: Easing.inOut(Easing.quad),
     }) *
-    interpolate(frame, [3.5 * fps, 4.2 * fps], [1, 0], {
+    interpolate(frame, [5 * fps, 5.8 * fps], [1, 0], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: Easing.inOut(Easing.quad),
@@ -89,8 +89,8 @@ export const Beat5Close: React.FC = () => {
             <StrokeLogoReveal
               drawStart={0}
               drawDuration={40}
-              eraseStart={Math.round(4.2 * fps)}
-              eraseDuration={45}
+              eraseStart={Math.round(5.8 * fps)}
+              eraseDuration={50}
               glowIntensity={glowIntensity}
             />
           </div>
